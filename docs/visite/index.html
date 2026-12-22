@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recapp Visite</title>
+  <meta name="description" content="Trascrive le registrazioni delle visite mediche e ne fa un recap completo.">
+  <meta name="theme-color" content="#11131a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Visite">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="visite.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1><a href="#" data-act="home">Visite</a></h1>
+    <div class="status"></div>
+    <button id="btn-settings" class="icon-btn" aria-label="Impostazioni">⚙︎</button>
+  </header>
+
+  <main id="view"></main>
+
+  <div id="player" class="player noprint" hidden>
+    <span id="player-label" class="meta">Registrazione</span>
+    <audio controls preload="metadata"></audio>
+    <button id="player-close" class="icon-btn" aria-label="Chiudi lettore">✕</button>
+  </div>
+
+  <dialog id="newvisit">
+    <form method="dialog" id="newvisit-form">
+      <h2>Nuova visita</h2>
+      <fieldset>
+        <label>Data della visita <input name="day" type="date" required></label>
+        <label>Titolo (facoltativo) <input name="title" placeholder="Se lo lasci vuoto lo sceglie il recap"></label>
+        <label>Registrazioni
+          <input name="files" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.ogg,.opus,.flac" multiple>
+        </label>
+        <p class="hint" id="nv-files"></p>
+        <p class="hint">Se la visita è divisa in più file, selezionali tutti nell'ordine in cui sono stati registrati.</p>
+        <label>Note sulla visita (facoltativo)
+          <textarea name="note" rows="3" placeholder="Es.: visita di controllo dopo gli esami del sangue; c'era anche il biologo."></textarea>
+        </label>
+      </fieldset>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn" formnovalidate>Annulla</button>
+        <button value="create" id="nv-create" class="btn primary">Crea e analizza</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Impostazioni</h2>
+      <fieldset>
+        <legend>Google Gemini</legend>
+        <label>Chiave API
+          <input name="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+        </label>
+        <p class="hint">La stessa di Recapp. Si crea gratis su <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+        <label>Modello
+          <input name="model" list="models" autocomplete="off" spellcheck="false">
+          <datalist id="models"></datalist>
+        </label>
+        <button type="button" id="btn-models" class="btn">Verifica chiave e carica modelli</button>
+        <p class="hint" id="models-status"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Chi partecipa alle visite</legend>
+        <label>Serve a riconoscere chi parla e a capire il contesto
+          <textarea name="context" rows="5" placeholder="Es.: chi siete, che percorso state seguendo, come si chiama il medico."></textarea>
+        </label>
+      </fieldset>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">Annulla</button>
+        <button value="save" class="btn primary">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

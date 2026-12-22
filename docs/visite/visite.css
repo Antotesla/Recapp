@@ -1,0 +1,130 @@
+/* Aggiunte specifiche per Recapp Visite, sopra gli stili di Recapp. */
+
+:root { --accent: #0f8b7d; --warn-bg: #fff3d6; --warn: #8a5a00; }
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #3cc4b2; --accent-text: #06201c; --warn-bg: #3a2e14; --warn: #ffcf70; }
+}
+
+.topbar h1 a { color: inherit; text-decoration: none; }
+body.has-player main { padding-bottom: 110px; }
+
+.btn.big { width: 100%; padding: 14px; font-size: 17px; margin-bottom: 16px; }
+
+.visits { display: flex; flex-direction: column; }
+.visit { display: block; color: inherit; text-decoration: none; }
+.visit-title { font-weight: 650; font-size: 17px; margin: 2px 0; }
+.visit .meta:first-child::first-letter { text-transform: uppercase; }
+
+.detail-head { margin-bottom: 14px; }
+.back { font-size: 15px; text-decoration: none; }
+.visit-h { margin: 8px 0 2px; font-size: 22px; line-height: 1.25; }
+.detail-head .meta::first-letter { text-transform: uppercase; }
+
+.progress { font-size: 15px; }
+.progress .meta { margin: 8px 0 0; }
+.progress.error { border-color: var(--high); }
+.row { margin-top: 10px; display: flex; gap: 8px; }
+
+.rsec h2 { font-size: 16px; margin-bottom: 8px; }
+.sintesi { margin: 0; }
+.rlist { margin: 0; padding-left: 20px; }
+.rlist li { margin-bottom: 8px; }
+.rsec.key { border-left: 4px solid var(--accent); }
+.rsec.warn { background: var(--warn-bg); border-color: transparent; }
+.rsec.warn h2 { color: var(--warn); }
+
+.rif {
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin: 0 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.therapy { padding: 10px 0; border-top: 1px solid var(--border); }
+.therapy:first-of-type { border-top: 0; padding-top: 0; }
+.therapy-name { font-weight: 650; }
+.who { font-weight: 500; font-size: 12px; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+.kv { font-size: 15px; margin-top: 2px; }
+.kv span { color: var(--muted); font-size: 13px; display: inline-block; min-width: 110px; }
+
+.timeline b { font-weight: 650; }
+
+.qa { padding: 8px 0; border-top: 1px solid var(--border); }
+.qa:first-of-type { border-top: 0; padding-top: 0; }
+.q { font-weight: 600; }
+.a { margin-top: 2px; }
+
+.gloss { margin: 0; }
+.gloss dt { font-weight: 650; margin-top: 8px; }
+.gloss dt:first-child { margin-top: 0; }
+.gloss dd { margin: 2px 0 0; }
+
+#notes {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.transcript summary { cursor: pointer; list-style: none; }
+.transcript summary::-webkit-details-marker { display: none; }
+.transcript summary h2 { display: inline; font-size: 16px; }
+.transcript summary::after { content: ' ▾'; color: var(--muted); }
+.transcript[open] summary::after { content: ' ▴'; }
+#tsearch {
+  width: 100%;
+  margin: 12px 0 8px;
+  font: inherit;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+.rec-title { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; }
+.tline { margin: 0 0 10px; font-size: 15px; }
+.tline .rif { margin-left: 0; margin-right: 4px; }
+.spk { font-weight: 650; }
+.spk-dottoressa, .spk-dottore, .spk-medico { color: var(--accent); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.disclaimer { margin-top: 10px; }
+
+.player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 8%);
+}
+.player audio { flex: 1; min-width: 0; height: 40px; }
+.player .meta { white-space: nowrap; }
+
+@media print {
+  .topbar, .noprint, .actions, .transcript, .back, .toast, dialog { display: none !important; }
+  body { background: #fff; color: #000; }
+  main { max-width: none; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .rif { color: #555; background: none; padding: 0 2px; }
+  .rsec.warn { background: #fff7e0; }
+  #notes { border: 0; padding: 0; resize: none; }
+}

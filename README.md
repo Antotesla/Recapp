@@ -4,6 +4,10 @@ Web app (PWA) che trascrive e riassume i vocali WhatsApp: per ogni vocale estrae
 
 Costo zero: usa il piano gratuito di **Google Gemini** (con **Groq** come riserva facoltativa). Tutti i dati restano sul telefono (IndexedDB); l'audio viene inviato solo al servizio AI per l'elaborazione.
 
+## Recapp Visite
+
+In `docs/visite/` c'è una seconda app, **Recapp Visite**, per le registrazioni delle visite mediche (anche lunghe e in più file): trascrizione completa con chi parla e i minuti, poi un recap con sintesi, punti chiave, terapie e dosi, calendario, cose da fare, domande e risposte, punti da chiarire e glossario. Ogni voce ha il riferimento al minuto (▶) per riascoltare il punto. Indirizzo: `https://<utente>.github.io/Recapp/visite/`. Usa la stessa chiave Gemini di Recapp.
+
 ## Come si usa
 
 - **Android (Chrome):** installa l'app (menu ⋮ → *Installa app* / *Aggiungi a schermata Home*). Poi su WhatsApp tieni premuti uno o più vocali → **Condividi** → **Recapp**.
